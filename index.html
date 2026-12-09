@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>一层平面图｜方正四卧等大格局</title>
+    <meta name="description" content="保留原房屋轴线、尺寸、门窗和家具标注，并叠加南北院墙和西侧接房短墙。">
+    <title>住宅详图与院墙｜合绘平面图</title>
     <style>
       :root {
         color-scheme: light;
@@ -22,24 +23,10 @@
         flex-direction: column;
         width: min(1440px, calc(100% - 32px));
         height: 100vh;
+        height: 100dvh;
         margin: 0 auto;
         padding: 24px 0;
         box-sizing: border-box;
-      }
-
-      header {
-        display: none;
-        margin-bottom: 16px;
-      }
-
-      h1 {
-        margin: 0 0 8px;
-        font-size: clamp(24px, 4vw, 36px);
-      }
-
-      p {
-        margin: 0;
-        color: #5b6475;
       }
 
       .sheet {
@@ -61,29 +48,19 @@
         object-fit: contain;
       }
 
-      .links {
-        display: none;
-        margin-top: 14px;
-        font-size: 14px;
-      }
-
-      a {
-        color: #1769aa;
-      }
-
       .download {
         position: fixed;
         right: 24px;
         bottom: 24px;
         z-index: 10;
-        padding: 10px 18px;
-        font: inherit;
+        padding: 8px 12px;
         font-size: 14px;
+        font-weight: 600;
+        line-height: 20px;
+        text-decoration: none;
         color: #fff;
         background: #1769aa;
-        border: none;
         border-radius: 8px;
-        cursor: pointer;
         box-shadow: 0 4px 14px rgb(23 32 51 / 22%);
       }
 
@@ -91,104 +68,22 @@
         background: #145a92;
       }
 
-      .download:disabled {
-        background: #8b97a6;
-        cursor: default;
+      .download:active {
+        background: #104c7c;
+      }
+
+      .download:focus-visible {
+        outline: 2px solid #1769aa;
+        outline-offset: 2px;
       }
     </style>
   </head>
   <body>
     <main>
-      <header>
-        <h1>一层平面图｜方正四卧等大格局</h1>
-        <p>建筑制图版｜上西、右北、下东、左南｜121.64㎡｜四间卧室各 14.8㎡｜含轴网与尺寸链｜非施工图</p>
-      </header>
-      <section class="sheet" aria-label="住宅平面示意图">
-        <img src="docs/第一版方正四卧等大格局-建筑平面图.svg" alt="第一版方正四卧等大格局建筑平面图">
+      <section class="sheet" aria-label="住宅详图与院墙">
+        <img src="docs/住宅及院墙-合绘平面图.svg" width="1696" height="1630" alt="住宅详图与院墙：保留原房屋的轴线尺寸、门窗、家具和设备标注。南院净面积约 45.71 平方米，北院净面积约 22.08 平方米，不含院墙和入户台阶。北侧净距 2.00 米，南侧约 4.14 米，西侧两段短墙接现房，东侧敞开。房子与院子合计约 199.85 平方米，最东外墙到近侧路边 6 米，到东地界仍按 2 米，齐平线以东不计入。上西、右北、下东、左南。">
       </section>
-      <p class="links">
-        <a href="docs/第一版方正四卧等大格局-建筑平面图.svg">打开建筑平面图</a>
-        ·
-        <a href="docs/第一版方正四卧等大格局示意.svg">概念示意图</a>
-        ·
-        <a href="docs/第一版方正四卧等大格局方案.md">查看方案文档</a>
-        ·
-        <a href="docs/历史-四卧堂屋格局示意.svg">历史图纸</a>
-      </p>
     </main>
-    <button class="download" type="button">下载图片</button>
-    <script>
-      (function () {
-        var SVG_URL = 'docs/第一版方正四卧等大格局-建筑平面图.svg';
-        var FILE_NAME = '第一版方正四卧等大格局-建筑平面图.webp';
-        var SCALE = 2;
-        var button = document.querySelector('.download');
-
-        function draw(svgText) {
-          var doc = new DOMParser().parseFromString(svgText, 'image/svg+xml');
-          var svg = doc.documentElement;
-          var box = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
-          var width = box[2] * SCALE;
-          var height = box[3] * SCALE;
-          svg.setAttribute('width', width);
-          svg.setAttribute('height', height);
-
-          var source = new XMLSerializer().serializeToString(svg);
-          var url = URL.createObjectURL(new Blob([source], { type: 'image/svg+xml;charset=utf-8' }));
-          var image = new Image();
-
-          image.onload = function () {
-            var canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            var ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(0, 0, width, height);
-            ctx.drawImage(image, 0, 0, width, height);
-            URL.revokeObjectURL(url);
-
-            canvas.toBlob(function (blob) {
-              if (!blob) return fail();
-              var link = document.createElement('a');
-              link.href = URL.createObjectURL(blob);
-              link.download = FILE_NAME;
-              link.click();
-              URL.revokeObjectURL(link.href);
-              reset();
-            }, 'image/webp', 0.95);
-          };
-
-          image.onerror = function () {
-            URL.revokeObjectURL(url);
-            fail();
-          };
-
-          image.src = url;
-        }
-
-        function reset() {
-          button.disabled = false;
-          button.textContent = '下载图片';
-        }
-
-        function fail() {
-          button.disabled = false;
-          button.textContent = '下载失败，请重试';
-          setTimeout(reset, 2400);
-        }
-
-        button.addEventListener('click', function () {
-          button.disabled = true;
-          button.textContent = '正在生成…';
-          fetch(SVG_URL)
-            .then(function (res) {
-              if (!res.ok) throw new Error(res.status);
-              return res.text();
-            })
-            .then(draw)
-            .catch(fail);
-        });
-      })();
-    </script>
+    <a class="download" href="docs/住宅及院墙-合绘平面图.webp" download>下载图片</a>
   </body>
 </html>
